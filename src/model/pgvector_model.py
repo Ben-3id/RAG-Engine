@@ -8,7 +8,7 @@ from .database.db_schema import PGVector , Chunk
 
 class PGVectorModel(BaseModel):
     def __init__(self, db_client):
-        super().__init__(db_client)
+        self.db_client = db_client
 
     async def hnsw_index(self):
         async with self.db_client as session:

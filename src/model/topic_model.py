@@ -6,7 +6,7 @@ from typing import Union
 
 class TopicModel(BaseModel):
     def __init__(self, db_client):
-        super().__init__(db_client)
+        self.db_client = db_client
 
 
     async def create_topic(self,topic: str | Topic ):
@@ -29,9 +29,8 @@ class TopicModel(BaseModel):
         if await self.is_topic_exists(topic.topic_name):
 
             async with self.db_client as session:
-                async with session.begin():
-                    result = await session.execute(Select(Topic).where(Topic.topic_name == topic.topic_name))
-                    topic = result.scalar_one()
+                result = await session.execute(Select(Topic.topic_id).where(Topic.topic_name == topic.topic_name))
+                topic = result.scalar_one()
                 await session.commit()
         else:
             topic = await self.create_topic(topic)

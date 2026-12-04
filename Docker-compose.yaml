@@ -1,0 +1,30 @@
+version: '1.0'
+services:
+  database:
+    image: paradedb/paradedb:latest
+    container_name: database-rag
+    ports:
+      - "5400:5432"
+    volumes:
+      - pgvector_data:/var/lib/postgresql
+
+    environment:
+       POSTGRES_PASSWORD: "5515"
+       POSTGRES_USER: AHMED
+       POSTGRES_DB: SecondMind
+  
+    networks:
+      - localhost
+
+    restart: always
+  
+  rag:
+    build : .
+    container_name: app-rag
+
+networks:
+   localhost:
+   rag:
+
+volumes:
+  pgvector_data:

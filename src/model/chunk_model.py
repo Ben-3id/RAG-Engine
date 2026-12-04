@@ -13,7 +13,7 @@ logger = logging.getLogger("uvicorn")
 class ChunkModel(BaseModel):
     CUSTOM_STOP_WORDS = {"what", "where", "why", "how", "is", "and", "the"}
     def __init__(self, db_client):
-        super().__init__(db_client)
+        self.db_client = db_client
 
 
     async def add_chunk(self,chunk:Chunk ):
@@ -71,7 +71,7 @@ class ChunkModel(BaseModel):
             stmt = (
                 Select(Chunk.text  ,
                        Chunk.chunk_id )
-                            .where(search.match_all(Chunk.processed_text , query))
+                            .where(search.match_all(Chunk.processed_text , query) , Chunk.topic_id == topic_id)
                             .limit(limit)
                             )
             result = await session.execute(stmt)

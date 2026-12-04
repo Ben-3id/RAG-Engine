@@ -20,7 +20,8 @@ class settings(BaseSettings):
     EMBED_PROVIDER:str = None
     COHERE_EMBED_MODEL_ID:str = None
     COHERE_API:str =None
-    LOCAL_MODEL_PATH:str = None
+    LOCAL_MODELS_PATH:str = None
+    MODEL_ID:str = None
     
     LLM_PROVIDER:str = None
     GEMINI_API:str = None
@@ -28,7 +29,7 @@ class settings(BaseSettings):
     LLM_STREAM_MODE:bool = None
 
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8" ,extra="ignore")
+    model_config = SettingsConfigDict(env_file="src\.env", env_file_encoding="utf-8" ,extra="ignore")
 
 
 def get_settings() -> settings:

@@ -16,9 +16,9 @@ logger = logging.getLogger("uvicorn")
 @data_router.post("/upload/{topic_name}")
 async def upload(topic_name:str , req:Request , file: UploadFile = File(...)):
     
-    data_controller = DataController()
-    topic_model = TopicModel(req.app.db_client)
-    asset_model = AssetModel(req.app.db_client)
+    data_controller = req.app.nlp_ctrl
+    asset_model = req.app.chunk_model
+    topic_model = req.app.topic_model
 
     valid , signals = data_controller.validate_file(file=file)
 
