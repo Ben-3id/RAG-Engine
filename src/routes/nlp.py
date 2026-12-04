@@ -203,7 +203,7 @@ async def eval(topic_name , request:Request):
     
 
     llm = llm_factory(
-    api_key="AQ.Ab8RN6IJg0fKfJ6Y1COh0K8pX7Yin6YAWASd_Lalu4rBwsABjw",
+    api_key="00",
     model=f"gemini/{Model.get_ModelName()}",
     provider="litellm",
     client=litellm.acompletion,
